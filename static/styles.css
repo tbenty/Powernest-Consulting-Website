@@ -1,0 +1,1090 @@
+:root {
+    --brand: #0e7490;
+    /* teal 600 */
+    --brand-700: #0b657c;
+    --brand-800: #084e60;
+    --brand-900: #D2B48C;
+    --accent: #f59e0b;
+    /* amber 500 */
+    --nav-hover: #d4af37;
+    /* classic gold, less orange */
+    --cta-dark: #114690;
+    /* slate 800: dark gray for header CTA */
+    --cta-hover: #d1d5db;
+    /* slightly darker light gray for CTA hover */
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --text: #0f172a;
+    /* slate 900 */
+    --muted: #475569;
+    /* slate 600 */
+    --border: #e5e7eb;
+    /* gray 200 */
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none
+}
+
+a:hover {
+    text-decoration: underline
+}
+
+.container {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 16px
+}
+
+/* Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    z-index: 50
+}
+
+/* On hero pages, let the banner appear under the header while keeping nav readable */
+body.has-hero-header .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: none;
+}
+
+/* Reduce visible white box if logo PNG has a white background over the hero */
+/* Transparent logo provided; no blend mode needed */
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 104px;
+    gap: 16px
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800
+}
+
+.brand-name {
+    letter-spacing: .2px
+}
+
+/* Custom logo in brand */
+.brand-mark {
+    display: none;
+}
+
+.brand-logo {
+    display: block;
+    height: 96px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Wordmark image next to logo */
+.brand-wordmark {
+    display: block;
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .brand-wordmark {
+        height: 44px;
+    }
+}
+
+/* Visible brand title next to logo */
+.brand-title {
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1;
+}
+
+/* Make brand title white when header overlays the hero */
+body.has-hero-header .brand-title {
+    color: #fff;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px
+}
+
+.nav-links a {
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 8px
+}
+
+.nav-links a:hover {
+    background: var(--bg-alt);
+    text-decoration: none
+}
+
+/* Gold hover background for top-level header links (exclude CTA) */
+.site-header .nav-links>a:not(.btn-accent):hover,
+.site-header .nav-links>.nav-dropdown>a:hover,
+.site-header .nav-links>a:not(.btn-accent):focus-visible,
+.site-header .nav-links>.nav-dropdown>a:focus-visible {
+    background: color-mix(in oklab, var(--nav-hover) 32%, transparent);
+    color: #111;
+    text-decoration: none;
+}
+
+/* Improve link contrast when header overlays the hero */
+body.has-hero-header .nav-links a {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+body.has-hero-header .nav-links a:hover,
+body.has-hero-header .nav-links a:focus-visible {
+    background: color-mix(in oklab, var(--nav-hover) 32%, transparent);
+    color: #111;
+}
+
+/* Header CTA hover/focus: use gray background instead of gold */
+.site-header .btn-accent:hover,
+.site-header .btn-accent:focus-visible {
+    background: var(--cta-hover);
+    color: #111;
+}
+
+/* If hero overlay is enabled, keep CTA hover gray as well */
+body.has-hero-header .nav-links a.btn-accent:hover,
+body.has-hero-header .nav-links a.btn-accent:focus-visible {
+    background: var(--cta-hover);
+    color: #111;
+}
+
+body.has-hero-header .nav-dropdown>.has-caret::after {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Ensure header CTA text is white on dark background even on hero overlay */
+body.has-hero-header .nav-links a.btn-accent {
+    color: #fff;
+    text-shadow: none;
+}
+
+body.has-hero-header .nav-links a.btn-accent:hover {
+    color: #111;
+}
+
+/* Ensure dropdown items are black even on hero-overlay header */
+body.has-hero-header .dropdown-menu a {
+    color: #111;
+    text-shadow: none;
+}
+
+body.has-hero-header .dropdown-menu a:hover {
+    color: #111;
+    background: var(--bg-alt);
+}
+
+/* Nav dropdown */
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown>.has-caret::after {
+    content: '▾';
+    font-size: 10px;
+    margin-left: 6px;
+    color: var(--muted);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    min-width: 220px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+    z-index: 60;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #111;
+}
+
+.dropdown-menu a:hover {
+    background: var(--bg-alt);
+    text-decoration: none;
+    color: #111;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-weight: 600
+}
+
+/* Show click cursor for real buttons styled as .btn */
+button.btn,
+input[type="submit"].btn {
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--brand);
+    color: #fff
+}
+
+.btn-primary:hover {
+    background: var(--brand-700)
+}
+
+.btn-secondary {
+    background: #fff;
+    border-color: var(--border);
+    color: var(--text)
+}
+
+.btn-secondary:hover {
+    border-color: #d1d5db
+}
+
+/* Soft gray button variant for labels/headings */
+.btn-soft-gray {
+    background: #e5e7eb;
+    /* neutral gray background */
+    color: #0b3b66;
+    /* dark blue text */
+}
+
+.btn-soft-gray:hover,
+.btn-soft-gray:focus-visible {
+    background: #dfe3e7;
+    /* slight darken on hover */
+}
+
+/* Make button-styled headings keep strong weight */
+.card h3.btn {
+    font-weight: 700;
+}
+
+/* Home hero CTA (gold specific to Home only) */
+.btn-hero-cta {
+    background: #E8C585;
+    color: #111;
+    border-color: transparent;
+}
+
+.btn-hero-cta:hover,
+.btn-hero-cta:focus-visible {
+    background: color-mix(in oklab, #E8C585, #000 12%);
+    color: #111;
+}
+
+/* Icons */
+.icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+/* Accent button (gold) */
+.btn-accent {
+    background: var(--nav-hover);
+    color: #fff;
+}
+
+.btn-accent:hover {
+    background: color-mix(in oklab, var(--nav-hover), #000 12%);
+}
+
+/* Header CTA: dark gray background */
+.site-header .btn-accent {
+    background: var(--cta-dark);
+    color: #fff;
+}
+
+.site-header .btn-accent:hover {
+    color: #111;
+}
+
+/* Reusable dark CTA button (matches header Free Consultation) */
+.btn-cta-dark {
+    background: var(--cta-dark);
+    color: #fff;
+}
+
+.btn-cta-dark:hover,
+.btn-cta-dark:focus-visible {
+    background: var(--cta-hover);
+    color: #111;
+}
+
+/* Footer CTA buttons: match header CTA styling */
+.site-footer .btn-accent {
+    background: var(--cta-dark);
+    color: #fff;
+}
+
+.site-footer .btn-accent:hover,
+.site-footer .btn-accent:focus-visible {
+    background: var(--cta-hover);
+    color: #111;
+}
+
+/* Main */
+.site-main {
+    padding-block: 0
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(135deg, var(--brand-800), var(--brand));
+    color: #fff
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 32px;
+    align-items: center;
+    padding-block: 56px
+}
+
+.kicker {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .12em;
+    opacity: .9;
+    margin: 0 0 8px
+}
+
+.hero h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+    margin: 8px 0 12px;
+    font-weight: 800
+}
+
+.hero .sub {
+    opacity: .95;
+    font-size: 18px;
+    margin: 0 0 20px
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.hero-visual {
+    min-height: 240px;
+    border-radius: 16px;
+    background: radial-gradient(1200px 400px at -10% -10%, rgba(255, 255, 255, .25), transparent),
+        linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(255, 255, 255, .2)
+}
+
+/* Hero with background image */
+.hero.has-image {
+    position: relative;
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    /* Make the banner taller while staying responsive */
+    min-height: clamp(420px, 60vh, 700px);
+}
+
+.hero.has-image::before {
+    content: none;
+}
+
+.hero.has-image::after {
+    /* TEMP: disable overlays to visually confirm background image */
+    content: none;
+}
+
+.hero.has-image>* {
+    position: relative;
+    z-index: 1;
+}
+
+.hero.has-image .hero-inner {
+    grid-template-columns: 1fr;
+    padding-block: clamp(72px, 10vw, 132px);
+    align-items: center;
+}
+
+/* Add top padding to clear overlaid header on hero pages */
+body.has-hero-header .hero.has-image .hero-inner {
+    padding-top: calc(104px + 24px);
+}
+
+.hero.has-image .hero-visual {
+    display: none;
+}
+
+/* Subtle text lift for readability over photography */
+.hero.has-image .hero-copy h1,
+.hero.has-image .hero-copy .sub,
+.hero.has-image .hero-copy .kicker {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* On small screens, increase overlay strength further */
+@media (max-width: 640px) {
+    .hero.has-image::after {
+        background:
+            linear-gradient(90deg,
+                rgba(0, 0, 0, 0.72) 0%,
+                rgba(0, 0, 0, 0.54) 40%,
+                rgba(0, 0, 0, 0.30) 100%),
+            linear-gradient(90deg,
+                rgba(128, 138, 148, 0.28) 0%,
+                rgba(128, 138, 148, 0.20) 40%,
+                rgba(128, 138, 148, 0.14) 100%);
+    }
+}
+
+/* Sections */
+.section {
+    padding-block: 48px;
+    background: var(--bg)
+}
+
+/* Utility: tighter top spacing when stacking sections */
+.section-compact-top {
+    padding-top: 16px;
+}
+
+.section-alt {
+    background: var(--bg-alt)
+}
+
+.section-title {
+    font-size: clamp(22px, 3vw, 32px);
+    margin: 0 0 20px
+}
+
+.section .lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 24px
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px
+}
+
+.card {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    border-color: #e2e8f0;
+}
+
+.card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted)
+}
+
+/* Make linked cards look like cards, not links */
+.card-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-link:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--brand), #fff 70%);
+    outline-offset: 3px;
+}
+
+/* Ensure button-styled headings never underline on hover within linked cards */
+.card-link:hover .btn,
+.card-link:focus .btn,
+.card-link:hover h3,
+.card-link:focus h3 {
+    text-decoration: none;
+}
+
+/* Ensure no underline appears on hover for button-styled headings inside linked cards */
+.card-link:hover,
+.card-link:focus {
+    text-decoration: none;
+}
+
+/* Card icon */
+.card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--brand);
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.card-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+/* Card image illustration (used instead of icon) */
+.card-illustration {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* Card with media occupying top half */
+.card-media-top {
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    /* ensures enough height for a 50% media area */
+}
+
+.card-media-top .card-media {
+    flex: 0 0 50%;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--bg-alt);
+    margin-bottom: 12px;
+}
+
+.card-media-top .card-media .card-illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: 0;
+}
+
+/* Gray rounded background variant for card media */
+.card-media.bg-gray {
+    background: #e5e7eb;
+    /* slightly darker gray for clearer contrast */
+}
+
+/* Utility: dark blue title for counseling card */
+.card-title-blue {
+    color: #0b3b66;
+}
+
+/* Testimonials */
+.testimonials {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.testimonial {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px
+}
+
+.testimonial p {
+    margin: 0 0 8px
+}
+
+.testimonial cite {
+    color: var(--muted);
+    font-style: normal
+}
+
+/* Visited Colleges Logo Grid */
+.logo-grid {
+    /* Override the default 3-column cards grid to be more flexible */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.logo-card {
+    /* Keep base .card visuals; center the logo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    padding: 16px;
+}
+
+.logo-card .logo-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.logo-card .logo-link:hover,
+.logo-card .logo-link:focus-visible {
+    text-decoration: none;
+}
+
+.logo-img {
+    max-width: 100%;
+    max-height: 120px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Carousel */
+.carousel {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+}
+
+/* Optional soft background photo overlay */
+.carousel.has-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--bg-alt), #ffffff);
+    z-index: 0;
+}
+
+.carousel.has-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.0);
+    z-index: 0;
+}
+
+.carousel>* {
+    position: relative;
+    z-index: 1;
+}
+
+.carousel-viewport {
+    overflow: hidden;
+    transition: height 250ms ease;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 400ms ease;
+}
+
+.carousel-slide {
+    flex: 0 0 auto;
+    padding: 36px 28px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    min-height: 220px;
+}
+
+.carousel-slide blockquote {
+    margin: 0 0 12px;
+    font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.carousel-slide figcaption {
+    color: var(--muted);
+}
+
+/* Gold signature for highlighted testimonials (darker for contrast) */
+.signature-gold {
+    color: color-mix(in oklab, var(--accent), #000 20%);
+}
+
+/* Make all with-photo testimonial signatures gold */
+.carousel-slide.with-photo figcaption {
+    color: color-mix(in oklab, var(--accent), #000 20%);
+}
+
+/* Slide variant with photo + text side-by-side */
+.carousel-slide.with-photo {
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    align-items: start;
+    justify-items: start;
+    text-align: left;
+}
+
+.carousel-slide.with-photo .testimonial-photo {
+    width: 160px;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.carousel-slide.with-photo .testimonial-content blockquote {
+    margin: 0 0 10px;
+}
+
+/* Nudge focal point right to counter left-leaning composition */
+.card-illustration.focus-right {
+    object-position: 60% center;
+}
+
+.carousel-slide.with-photo .testimonial-content figcaption {
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--cta-dark);
+    background: var(--cta-dark);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.carousel-arrow:hover,
+.carousel-arrow:focus,
+.carousel-arrow:focus-visible {
+    background: color-mix(in oklab, var(--cta-dark), #000 12%);
+    border-color: color-mix(in oklab, var(--cta-dark), #000 12%);
+    outline: none;
+}
+
+.carousel-arrow.prev {
+    left: 12px;
+}
+
+.carousel-arrow.next {
+    right: 12px;
+}
+
+/* Contact */
+.contact-form {
+    display: grid;
+    gap: 12px;
+    max-width: 640px
+}
+
+.input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff
+}
+
+.input:focus {
+    outline: 2px solid color-mix(in oklab, var(--brand), #fff 70%);
+    border-color: var(--brand)
+}
+
+textarea.input {
+    min-height: 140px;
+    resize: vertical
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+    background: #fff
+}
+
+.footer-grid {
+    display: grid;
+    gap: 24px;
+    padding-block: 24px;
+    grid-template-columns: 2fr 1fr
+}
+
+.footer-links {
+    display: grid;
+    gap: 8px
+}
+
+.footer-links a {
+    color: var(--text)
+}
+
+.footer-links a:hover {
+    text-decoration: underline
+}
+
+.footer-contact {
+    display: grid;
+    gap: 8px
+}
+
+/* spacing for email link in footer */
+/* (Removed custom mailto spacing to keep button spacing consistent with grid gap) */
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-block: 12px;
+    color: var(--muted);
+    font-size: 14px
+}
+
+/* Comparison table */
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    transition: background-color 180ms ease;
+}
+
+.compare-table thead th {
+    /* slightly darker than var(--bg-alt) #f8fafc for clearer separation */
+    background: #d8dce0;
+    font-weight: 700;
+}
+
+/* Package title links in compare table: match header link style (no underline on hover) */
+.compare-table thead th a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: inherit;
+    display: inline-block;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+.compare-table thead th a:hover,
+.compare-table thead th a:focus,
+.compare-table thead th a:focus-visible {
+    text-decoration: none;
+    background: transparent;
+    color: inherit;
+}
+
+/* Hovered column highlight */
+.compare-table .col-hover {
+    background: color-mix(in oklab, var(--nav-hover) 24%, #fff);
+}
+
+/* Make clickable package columns show a pointer cursor */
+.compare-table .col-clickable {
+    cursor: pointer;
+}
+
+/* (Removed Head Start column highlight) */
+
+.compare-table tr:last-child th,
+.compare-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.compare-badge {
+    display: inline-block;
+    background: color-mix(in oklab, var(--brand), #fff 75%);
+    color: var(--brand-800);
+    border: 1px solid var(--brand);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.compare-badge2 {
+    display: inline-block;
+    background: #D2B48C;
+    /* requested badge background */
+    color: #000;
+    /* requested text color */
+    border: 1px solid #000;
+    /* black outline as requested */
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+/* Add a little spacing when badges are adjacent */
+.compare-badge+.compare-badge2,
+.compare-badge2+.compare-badge {
+    margin-left: 6px;
+}
+
+/* About page layout */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: start
+}
+
+.about-photo-wrap {
+    position: relative
+}
+
+.about-photo {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: block
+}
+
+.about-caption {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px
+}
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .hero-inner {
+        grid-template-columns: 1fr
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .testimonials {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+@media (max-width: 640px) {
+
+    .cards,
+    .testimonials {
+        grid-template-columns: 1fr
+    }
+
+    /* Stack photo above text on narrow screens */
+    .carousel-slide.with-photo {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .carousel-slide.with-photo .testimonial-content {
+        text-align: left;
+    }
+}

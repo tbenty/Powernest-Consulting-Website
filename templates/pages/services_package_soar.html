@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Power Nest Soar Package | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Power Nest Soar Package</h1>
+        <p class="lead">End-to-end guidance across the application cycle with regular check-ins and deeper essay
+            support.</p>
+
+        <div class="cards" style="margin-top: 16px; grid-template-columns: 2fr 1fr;">
+            <div class="card">
+                <h3>What’s included</h3>
+                <ul>
+                    <li>Personalized roadmap with milestone tracking</li>
+                    <li>Comprehensive college list development</li>
+                    <li>Multiple essay drafts with feedback and edits</li>
+                    <li>Activity list and application polish</li>
+                    <li>Ongoing check-ins and priority email support</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Who it's for</h3>
+                <p class="muted">Students and families who want steady support and accountability throughout the
+                    process.</p>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+            <a class="btn btn-cta-dark" href="{% url 'contact' %}">Book a consultation</a>
+            <a class="btn btn-secondary" href="{% url 'services_compare' %}">Compare advising packages</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

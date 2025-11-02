@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Powernest Consulting{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles.css' %}?v=67" />
+    {% block head_extra %}{% endblock %}
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#0e7490">
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'home' %}">
+                <img class="brand-logo" src="{% static 'img/powernest-logo7-tight.png' %}?v=1"
+                    alt="Powernest Consulting logo" />
+                <img class="brand-wordmark" src="{% static 'img/powernest-text-tight.png' %}?v=1" alt=""
+                    aria-hidden="true" />
+                <span class="brand-name sr-only">Powernest Consulting</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <div class="nav-dropdown">
+                    <a href="{% url 'services' %}" class="has-caret" aria-haspopup="true"
+                        aria-expanded="false">Services</a>
+                    <div class="dropdown-menu" role="menu">
+                        <a href="{% url 'services_compare' %}" role="menuitem">Compare advising packages</a>
+                        <a href="{% url 'services_package_infinity' %}" role="menuitem">To Infinity &amp; Beyond
+                            Package</a>
+                        <a href="{% url 'services_package_ultimate' %}" role="menuitem">Ultimate Care Package</a>
+                        <a href="{% url 'services_package_soar' %}" role="menuitem">Soar Package</a>
+                        <a href="{% url 'services_package_flight' %}" role="menuitem">Flight Package</a>
+                        <a href="{% url 'services_transfer_packages' %}" role="menuitem">Transfer application
+                            packages</a>
+                    </div>
+                </div>
+                <a href="{% url 'reviews' %}">Testimonials</a>
+                <a href="{% url 'colleges_visited' %}">Colleges Visited</a>
+                <a class="btn btn-accent" href="{% url 'contact' %}">Free Consultation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="brand" href="{% url 'home' %}">
+                    <img class="brand-logo" src="{% static 'img/powernest-logo7-tight.png' %}?v=1"
+                        alt="Powernest Consulting logo" />
+                    <img class="brand-wordmark" src="{% static 'img/powernest-text-tight.png' %}?v=1" alt=""
+                        aria-hidden="true" />
+                    <span class="sr-only">Powernest Consulting</span>
+                </a>
+                <p class="muted">Student‑centered college guidance, workshops, and admissions mentoring.</p>
+            </div>
+            <div class="footer-contact">
+                <div class="muted">Austin, TX · All services offered virtually</div>
+
+                <a class="btn btn-accent" href="{% url 'contact' %}">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Book a consultation
+                </a>
+                <a class="btn btn-accent" href="mailto:powernestconsulting@gmail.com"
+                    aria-label="Email powernestconsulting@gmail.com">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 6-10 7L2 6"></path>
+                    </svg>
+                    powernestconsulting@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; {{ now|date:"Y" }} Power Nest Consulting. All rights reserved.</p>
+        </div>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Transfer Packages | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Transfer application packages</h1>
+        <p class="lead">Support for current college students seeking to transfer.</p>
+
+        <div class="card" style="padding:0; overflow:hidden">
+            <table class="compare-table" aria-describedby="transfer-desc">
+                <caption id="transfer-desc" class="sr-only">Comparison of features for transfer packages.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Feature</th>
+                        <th scope="col">Unlimited Care <br><span class="compare-badge">$5,675</span></th>
+                        <th scope="col">Flight <br><span class="compare-badge">$4,675</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Advising meetings</th>
+                        <td>Unlimited</td>
+                        <td>5 one‑hour meetings</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Support (text, email, phone)</th>
+                        <td>Unlimited</td>
+                        <td>—</td>
+                    </tr>
+
+
+                    <tr>
+                        <th scope="row">Strategy for letters of recommendation</th>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Transfer application completion</th>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Transfer essay development</th>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Transfer short answer responses</th>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Resume polishing</th>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Comprehensive review of application materials</th>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+            <div style="padding:16px">
+                <p class="muted" style="margin:0">
+                    <em>* An hourly rate of $275 will apply to any additional services needed that are not included in
+                        the selected package.</em>
+                </p>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top:16px">
+            <a class="btn btn-cta-dark" href="{% url 'contact' %}">Book a consultation</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/compare-table-hover.js' %}?v=3"></script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load text_extras %}
+{% block title %}Reviews | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Testimonials</h1>
+        <div class="cards" style="grid-template-columns: 1fr; gap: 16px;">
+            {% for t in testimonials %}
+            <div class="card">
+                {% if t.photo %}
+                <div class="carousel-slide with-photo" style="padding:0; min-height:0;">
+                    <img class="testimonial-photo" src="{% static t.photo %}" alt="{{ t.alt }}" />
+                    <div class="testimonial-content">
+                        <blockquote style="margin:0 0 8px;">
+                            <p style="margin:0">“{{ t.quote }}”</p>
+                        </blockquote>
+                        {% with cap=t.alt|default:t.caption|smart_title %}
+                        <figcaption class="signature-gold" style="font-weight: 600; letter-spacing: .2px;">{{ cap }}
+                        </figcaption>
+                        {% endwith %}
+                    </div>
+                </div>
+                {% else %}
+                <blockquote style="margin:0 0 8px;">
+                    <p style="margin:0">“{{ t.quote }}”</p>
+                </blockquote>
+                {% with cap=t.alt|default:t.caption|smart_title %}
+                <figcaption style="font-weight: 600; letter-spacing: .2px;">{{ cap }}</figcaption>
+                {% endwith %}
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

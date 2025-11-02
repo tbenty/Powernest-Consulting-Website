@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Colleges Visited | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Colleges Visited</h1>
+        <p class="lead">A selection of campuses our team has engaged with over the years.</p>
+        <div class="cards logo-grid">
+            {% for logo in logos %}
+            <div class="card logo-card">
+                {% if logo.url %}
+                <a class="logo-link" href="{{ logo.url }}" target="_blank" rel="noopener noreferrer"
+                    aria-label="Visit {{ logo.name }} website">
+                    <img class="logo-img" src="{% static logo.path %}" alt="{{ logo.name }} logo" />
+                </a>
+                {% else %}
+                {% with query='site:.edu '|add:logo.name %}
+                <a class="logo-link" href="https://www.google.com/search?q={{ query|urlencode }}" target="_blank"
+                    rel="noopener noreferrer" aria-label="Search for {{ logo.name }} website">
+                    <img class="logo-img" src="{% static logo.path %}" alt="{{ logo.name }} logo" />
+                </a>
+                {% endwith %}
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="card">
+                <p class="muted">No logos found in static/img/Visited Schools.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</section>
+{% endblock %}

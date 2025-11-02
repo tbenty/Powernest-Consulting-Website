@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Power Nest Flight Package | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Power Nest Flight Package</h1>
+        <p class="lead">A focused plan for students seeking guidance on key milestones with flexibility to self-direct.
+        </p>
+
+        <div class="cards" style="margin-top: 16px; grid-template-columns: 2fr 1fr;">
+            <div class="card">
+                <h3>What’s included</h3>
+                <ul>
+                    <li>Kickoff strategy session and timeline</li>
+                    <li>Balanced college list support</li>
+                    <li>Essay brainstorming and outline review</li>
+                    <li>Application review and polish</li>
+                    <li>Email support and check-ins</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Who it's for</h3>
+                <p class="muted">Self-starters who want structure, expert feedback at key points, and room to work
+                    independently.</p>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+            <a class="btn btn-cta-dark" href="{% url 'contact' %}">Book a consultation</a>
+            <a class="btn btn-secondary" href="{% url 'services_compare' %}">Compare advising packages</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

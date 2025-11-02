@@ -1,0 +1,31 @@
+{% load static %}
+{% load text_extras %}
+{# Dynamic reviews carousel: consumes `testimonials` list from context #}
+<div class="carousel has-bg" aria-roledescription="carousel">
+    <div class="carousel-viewport">
+        <div class="carousel-track">
+            {% for t in testimonials %}
+            {% if t.photo %}
+            <figure class="carousel-slide with-photo{% if forloop.first %} is-active{% endif %}">
+                <img class="testimonial-photo" src="{% static t.photo %}" alt="{{ t.alt }}" />
+                <div class="testimonial-content">
+                    <blockquote>
+                        <p>“{{ t.quote }}”</p>
+                    </blockquote>
+                    <figcaption class="signature-gold">{{ t.alt|default:t.caption|smart_title }}</figcaption>
+                </div>
+            </figure>
+            {% else %}
+            <figure class="carousel-slide{% if forloop.first %} is-active{% endif %}">
+                <blockquote>
+                    <p>“{{ t.quote }}”</p>
+                </blockquote>
+                <figcaption>{{ t.alt|default:t.caption|smart_title }}</figcaption>
+            </figure>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    <button class="carousel-arrow prev" type="button" aria-label="Previous testimonial">&#10094;</button>
+    <button class="carousel-arrow next" type="button" aria-label="Next testimonial">&#10095;</button>
+</div>

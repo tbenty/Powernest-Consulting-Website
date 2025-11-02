@@ -1,0 +1,203 @@
+from django.shortcuts import render, redirect
+from django.conf import settings
+from django.contrib import messages
+from django.core.mail import EmailMessage, BadHeaderError
+import logging
+import os
+import re
+
+try:
+    # Optional mapping of prettified school names to URLs
+    from config.visited_school_links import SCHOOL_LINKS  # type: ignore
+except Exception:  # pragma: no cover
+    SCHOOL_LINKS = {}
+
+try:
+    # Central testimonials list used by Home carousel and Reviews page
+    from config.testimonials import TESTIMONIALS  # type: ignore
+except Exception:  # pragma: no cover
+    TESTIMONIALS = []
+
+
+def home(request):
+    return render(request, 'pages/home.html', {"testimonials": TESTIMONIALS})
+
+
+def about(request):
+    return render(request, 'pages/about.html')
+
+
+def services(request):
+    return render(request, 'pages/services.html')
+
+
+def services_compare(request):
+    return render(request, 'pages/services_compare.html')
+
+
+def services_package_flight(request):
+    return render(request, 'pages/services_package_flight.html')
+
+
+def services_package_soar(request):
+    return render(request, 'pages/services_package_soar.html')
+
+
+def services_package_ultimate(request):
+    return render(request, 'pages/services_package_ultimate.html')
+
+
+def services_transfer_packages(request):
+    return render(request, 'pages/services_transfer.html')
+
+
+def services_package_infinity(request):
+    return render(request, 'pages/services_package_infinity.html')
+
+
+def reviews(request):
+    return render(request, 'pages/reviews.html', {"testimonials": TESTIMONIALS})
+
+
+def colleges_visited(request):
+    # Build list of logo image paths under static/img/Visited Schools with human-friendly names
+    visited_dir = os.path.join(
+        settings.BASE_DIR, 'static', 'img', 'Visited Schools')
+
+    def prettify_name(filename: str) -> str:
+        base = os.path.splitext(filename)[0]
+        # Replace underscores/hyphens with spaces
+        name = re.sub(r"[_\-]+", " ", base)
+        # Remove dimensions like 400x400 or 0x0
+        name = re.sub(r"\b\d{1,4}\s*x\s*\d{1,4}\b", " ", name, flags=re.I)
+        # Remove bracketed parts
+        name = re.sub(r"[\[\]\(\)\{\}]", " ", name)
+        # Drop common junk tokens
+        junk_tokens = [
+            r"edited", r"copy", r"final", r"v\d+", r"logo", r"seal", r"mark", r"transparent",
+            r"white", r"black", r"official", r"square", r"round", r"icon", r"profile", r"avatar",
+            r"_?\d{6,}",  # long numeric ids
+        ]
+        name = re.sub(r"\b(" + "|".join(junk_tokens) + r")\b",
+                      " ", name, flags=re.I)
+        # Remove tokens like 1200px or 512px
+        name = re.sub(r"\b\d+px\b", " ", name, flags=re.I)
+        # Remove common format words that sometimes appear in base names
+        name = re.sub(r"\b(svg|png|jpg|jpeg|gif|webp|avif)\b",
+                      " ", name, flags=re.I)
+        # Collapse whitespace
+        name = re.sub(r"\s+", " ", name).strip()
+        if not name:
+            name = base
+        # Title-case with some small words lowercased and common acronyms preserved
+        small = {"of", "and", "the", "at", "for", "in", "on", "de", "la"}
+        acronyms = {
+            "MIT", "NYU", "UCLA", "UC", "UT", "SMU", "USC", "UCSB", "UCI", "UCR", "UCSF", "UCSD",
+            "UCD", "TCU", "UTSA", "UTEP", "UMASS", "UNC", "NCSU", "FSU", "UCF", "UF", "BYU", "LSU",
+            "ASU", "UO", "OU", "OSU", "MSU", "PSU", "RIT", "RPI"
+        }
+        words = name.split()
+        titled = []
+        for w in words:
+            if w.upper() in acronyms:
+                titled.append(w.upper())
+            elif w.lower() in small:
+                titled.append(w.lower())
+            else:
+                titled.append(w.capitalize())
+        return " ".join(titled)
+
+    logos = []
+    try:
+        if os.path.isdir(visited_dir):
+            for fname in sorted(os.listdir(visited_dir)):
+                lower = fname.lower()
+                if lower.endswith((".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg")):
+                    pretty = prettify_name(fname)
+                    # Find URL by prettified name (case-insensitive exact match)
+                    url = None
+                    if SCHOOL_LINKS:
+                        # Exact key or case-insensitive
+                        if pretty in SCHOOL_LINKS:
+                            url = SCHOOL_LINKS.get(pretty)
+                        else:
+                            # Try case-insensitive lookup
+                            for k, v in SCHOOL_LINKS.items():
+                                if k.casefold() == pretty.casefold():
+                                    url = v
+                                    break
+                    logos.append({
+                        "path": os.path.join('img', 'Visited Schools', fname),
+                        "name": pretty,
+                        "url": url,
+                    })
+    except Exception:
+        logos = []
+
+    return render(request, 'pages/colleges_visited.html', {"logos": logos})
+
+
+def contact(request):
+    # Lazy import to avoid circulars
+    from .forms import ContactForm
+
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            name = form.cleaned_data['name']
+            email = form.cleaned_data['email']
+            message = form.cleaned_data['message']
+
+            subject = f"{name} Inquired About Services from Powernest Consulting"
+            body = (
+                f"From: {name}\n"
+                f"Email: {email}\n\n"
+                f"Message:\n{message}\n"
+            )
+
+            # Helpful debug info in development to confirm active backend and config
+            if settings.DEBUG:
+                try:
+                    masked_user = (
+                        getattr(settings, 'EMAIL_HOST_USER', '') or '')
+                    if masked_user and len(masked_user) > 3:
+                        masked_user = masked_user[0] + \
+                            ("*" * (len(masked_user) - 3)) + masked_user[-2:]
+                except Exception:
+                    # Don't block sending if debug info fails
+                    pass
+
+            try:
+                msg = EmailMessage(
+                    subject=subject,
+                    body=body,
+                    from_email=getattr(
+                        settings, 'DEFAULT_FROM_EMAIL', None) or 'no-reply@powernest.local',
+                    to=['troybenty@gmail.com'],
+                    reply_to=[email],
+                )
+                msg.send(fail_silently=False)
+            except BadHeaderError:
+                messages.error(
+                    request, 'Invalid header found. Please try again.')
+                return render(request, 'pages/contact.html', {'form': form})
+            except Exception as e:
+                # Log and show details in DEBUG to help diagnose
+                logging.exception("Error sending contact email")
+                if settings.DEBUG:
+                    messages.error(
+                        request, f"Sending failed: {e.__class__.__name__}: {e}")
+                else:
+                    messages.error(
+                        request, 'Sorry, we could not send your message right now. Please try again shortly.')
+                return render(request, 'pages/contact.html', {'form': form})
+
+            messages.success(
+                request, 'Thanks! Your message has been sent. We’ll be in touch soon.')
+            return redirect('contact')
+        else:
+            # Fall through to render with errors
+            return render(request, 'pages/contact.html', {'form': form})
+    else:
+        form = ContactForm()
+        return render(request, 'pages/contact.html', {'form': form})

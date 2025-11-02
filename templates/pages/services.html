@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Services | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Services</h1>
+        <p class="lead">Choose a path that fits your needs. All services are offered virtually.</p>
+        <div class="cards">
+            <a class="card card-link card-media-top" href="{% url 'services_compare' %}">
+                <div class="card-media" aria-hidden="true">
+                    <img class="card-illustration" src="{% static 'img/comprehensive2.png' %}" alt="" />
+                </div>
+                <h3>Comprehensive Counseling</h3>
+                <p>End‑to‑end support across the application cycle with regular check‑ins.</p>
+            </a>
+            <a class="card card-link card-media-top" href="{% url 'services_compare' %}">
+                <div class="card-media" aria-hidden="true">
+                    <img class="card-illustration" src="{% static 'img/hourly.png' %}" alt="" />
+                </div>
+                <h3>Hourly Advising</h3>
+                <p>Targeted guidance for essays, lists, applications, or strategy.</p>
+            </a>
+            <a class="card card-link card-media-top" href="{% url 'services_compare' %}">
+                <div class="card-media" aria-hidden="true">
+                    <img class="card-illustration" src="{% static 'img/workshops.png' %}" alt="" />
+                </div>
+                <h3>Workshops</h3>
+                <p>Interactive sessions for schools and organizations on college planning.</p>
+            </a>
+        </div>
+        <div class="actions" style="margin-top:20px">
+            <a class="btn btn-cta-dark" href="{% url 'services_compare' %}">Compare advising packages</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

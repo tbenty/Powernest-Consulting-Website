@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home | Powernest Consulting{% endblock %}
+{% comment %}Header no longer overlays hero; use default body class{% endcomment %}
+{% block content %}
+
+<section class="hero has-image" style="background-image: url('/static/img/hero-banner.jpg?v=2');">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="kicker">Personalized · Professional · Peace of mind</p>
+            <h1>Preparing for college made simple</h1>
+            <p class="sub">From building a balanced college list to essays and applications, we help students feel
+                confident at every step.</p>
+            <div class="actions">
+                <a class="btn btn-hero-cta" href="{% url 'contact' %}">Book a consultation</a>
+                <a class="btn btn-secondary" href="{% url 'services' %}">Explore services</a>
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">How we help</h2>
+        <p class="lead">Practical, empathetic support built around each student’s goals.</p>
+        <div class="cards">
+            <a class="card card-link card-media-top" href="{% url 'services' %}">
+                <div class="card-media" aria-hidden="true">
+                    <img class="card-illustration" src="{% static 'img/counseling.png' %}" alt="" />
+                </div>
+                <h3 class="btn btn-hero-cta">1:1 Counseling</h3>
+                <p>Personalized sessions to plan, prioritize, and stay on track.</p>
+            </a>
+            <a class="card card-link card-media-top" href="{% url 'services' %}">
+                <div class="card-media" aria-hidden="true">
+                    <img class="card-illustration" src="{% static 'img/essaypic.png' %}" alt="" />
+                </div>
+                <h3 class="btn btn-hero-cta">Essay Support</h3>
+                <p>Brainstorming, structure, and editing—show your authentic voice.</p>
+            </a>
+            <a class="card card-link card-media-top" href="{% url 'services' %}">
+                <div class="card-media" aria-hidden="true">
+                    <img class="card-illustration" src="{% static 'img/appstrategy.jpg' %}" alt="" />
+                </div>
+                <h3 class="btn btn-hero-cta">Application Strategy</h3>
+                <p>Balanced lists, deadlines, and details to submit your best work.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-compact-top">
+    <div class="container">
+        <h2 class="section-title">Testimonials</h2>
+        {% include 'components/reviews_carousel.html' %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/reviews-carousel.js' %}?v=2"></script>
+{% endblock %}

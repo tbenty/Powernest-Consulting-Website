@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Power Nest Ultimate Package | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Power Nest Ultimate Care Package</h1>
+        <p class="lead">Our most comprehensive, high-touch partnership—from planning to submission and beyond.</p>
+
+        <div class="cards" style="margin-top: 16px; grid-template-columns: 2fr 1fr;">
+            <div class="card">
+                <h3>What’s included</h3>
+                <ul>
+                    <li>Strategic planning and timeline management</li>
+                    <li>Extensive college research and list curation</li>
+                    <li>Unlimited essay strategy and draft reviews</li>
+                    <li>Application and activity list refinement</li>
+                    <li>Interview prep and decision guidance</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Who it's for</h3>
+                <p class="muted">Families seeking the most complete support with hands-on guidance at every step.</p>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+            <a class="btn btn-cta-dark" href="{% url 'contact' %}">Book a consultation</a>
+            <a class="btn btn-secondary" href="{% url 'services_compare' %}">Compare advising packages</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

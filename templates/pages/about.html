@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container about-grid">
+        <aside class="about-photo-wrap">
+            <img class="about-photo" src="{% static 'img/about-photo.jpg' %}" alt="Photo of Dr. Jessica C. Bent" />
+            <div class="about-caption">Dr. Jessica C. Enyioha</div>
+        </aside>
+        <div>
+            <h1 class="section-title">The Expert Adviser</h1>
+
+
+            <p><strong>Dr. Jessica C. Enyioha</strong> has worked in the college advising field since 2011. She has
+                dedicated her career to making higher education accessible to all families.</p>
+
+            <p>Jessica has guided hundreds of families from a diversity of backgrounds with applying to and enrolling in
+                college. She has extensive expertise in crafting customized college application lists, developing
+                college
+                essays, applying for financial aid and scholarships, facilitating family discussions, and empowering
+                students to select their college of best fit.</p>
+
+            <p>Jessica is a member of the National Association for College Admission Counseling (NACAC) and the Texas
+                Association for College Admission Counseling (TACAC). She prides herself in being a life-long educator
+                and
+                learner.</p>
+
+            <p>She earned a Doctor of Philosophy in School Improvement and, in addition to being a private college
+                consultant, is also a published researcher of college access.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

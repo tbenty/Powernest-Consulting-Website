@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}To Infinity & Beyond Package | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">To Infinity &amp; Beyond Package</h1>
+        <p class="lead">White‑glove, all‑inclusive guidance for families seeking our most bespoke, high‑touch support
+            from first planning through final enrollment.</p>
+
+        <div class="cards" style="margin-top: 16px; grid-template-columns: 2fr 1fr;">
+            <div class="card">
+                <h3>What’s included</h3>
+                <ul>
+                    <li>Unlimited strategy sessions and proactive check‑ins</li>
+                    <li>Fully customized college list including Ivy League and highly selective programs</li>
+                    <li>Unlimited essay strategy, drafting, and editing support</li>
+                    <li>Comprehensive application polish, activity list refinement, and interview prep</li>
+                    <li>Scholarship strategy, FAFSA support, and aid offer comparison &amp; appeals</li>
+                    <li>Decision guidance and enrollment assistance</li>
+                    <li>VIP responsiveness via text, email, and phone</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Who it's for</h3>
+                <p class="muted">Families who want the most complete, concierge experience with hands‑on partnership at
+                    every stage.</p>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+            <a class="btn btn-cta-dark" href="{% url 'contact' %}">Book a consultation</a>
+            <a class="btn btn-secondary" href="{% url 'services_compare' %}">Compare advising packages</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Contact | Powernest Consulting{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Contact</h1>
+        <p class="lead">We typically reply within 1–2 business days.</p>
+        {% if messages %}
+        <div>
+            {% for message in messages %}
+            <div class="alert"
+                style="padding:10px 12px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px; background:#fff9c4;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" class="contact-form" novalidate>
+            {% csrf_token %}
+            <label>
+                Name
+                <input class="input" type="text" name="name" value="{{ form.name.value|default_if_none:'' }}"
+                    required />
+                {% if form.name.errors %}
+                <div style="color:#b91c1c; font-size:14px;">{{ form.name.errors|striptags }}</div>
+                {% endif %}
+            </label>
+            <label>
+                Email
+                <input class="input" type="email" name="email" value="{{ form.email.value|default_if_none:'' }}"
+                    required />
+                {% if form.email.errors %}
+                <div style="color:#b91c1c; font-size:14px;">{{ form.email.errors|striptags }}</div>
+                {% endif %}
+            </label>
+            <label>
+                Message
+                <textarea class="input" name="message" required>{{ form.message.value|default_if_none:'' }}</textarea>
+                {% if form.message.errors %}
+                <div style="color:#b91c1c; font-size:14px;">{{ form.message.errors|striptags }}</div>
+                {% endif %}
+            </label>
+            <button class="btn btn-cta-dark" type="submit">Send</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
