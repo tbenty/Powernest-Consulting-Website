@@ -14,10 +14,10 @@ services:
       - key: DJANGO_DEBUG
         value: "false"
       - key: DJANGO_ALLOWED_HOSTS
-        # Replace with your actual render hostname (set automatically by dashboard)
-        value: powernest-consulting.onrender.com
+        # Must match your service URL exactly; update if the name changes
+        value: powernest-consulting-website.onrender.com
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        value: https://powernest-consulting.onrender.com
+        value: https://powernest-consulting-website.onrender.com
     autoDeploy: true
