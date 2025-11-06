@@ -2,3 +2,4 @@ django==5.1.2
 certifi>=2024.07.04
 gunicorn>=21.2.0
 whitenoise>=6.7.0
+python-dotenv>=1.0.1

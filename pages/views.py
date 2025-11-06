@@ -2,6 +2,9 @@ from django.shortcuts import render, redirect
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import EmailMessage, BadHeaderError
+from django.http import HttpResponse
+from django.utils import timezone
+from django.urls import reverse
 import logging
 import os
 import re
@@ -173,7 +176,8 @@ def contact(request):
                     body=body,
                     from_email=getattr(
                         settings, 'DEFAULT_FROM_EMAIL', None) or 'no-reply@powernest.local',
-                    to=['troybenty@gmail.com'],
+                    to=getattr(settings, 'CONTACT_EMAIL_TO',
+                               ['troybenty@gmail.com']),
                     reply_to=[email],
                 )
                 msg.send(fail_silently=False)
@@ -201,3 +205,59 @@ def contact(request):
     else:
         form = ContactForm()
         return render(request, 'pages/contact.html', {'form': form})
+
+
+# --- Simple SEO endpoints: robots.txt and sitemap.xml ---
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Sitemap: https://www.powernestconsulting.com/sitemap.xml",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
+def sitemap_xml(request):
+    # Construct a minimal sitemap listing key pages
+    domain = "https://www.powernestconsulting.com"
+    named_routes = [
+        'home', 'about', 'services', 'services_compare',
+        'services_package_infinity', 'services_package_ultimate',
+        'services_package_soar', 'services_package_flight',
+        'services_transfer_packages', 'reviews', 'colleges_visited', 'contact',
+    ]
+    urls = []
+    for name in named_routes:
+        try:
+            urls.append(f"{domain}{reverse(name)}")
+        except Exception:
+            # Skip any routes that fail to resolve
+            pass
+
+    xml_parts = [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+    ]
+    lastmod = timezone.now().date().isoformat()
+    for loc in urls:
+        xml_parts.extend([
+            "  <url>",
+            f"    <loc>{loc}</loc>",
+            f"    <lastmod>{lastmod}</lastmod>",
+            "    <changefreq>weekly</changefreq>",
+            "    <priority>0.8</priority>",
+            "  </url>",
+        ])
+    xml_parts.append("</urlset>")
+    return HttpResponse("\n".join(xml_parts), content_type="application/xml")
+
+
+def indexnow_key(request):
+    """Serve IndexNow key file at /<key>.txt when INDEXNOW_KEY is set.
+
+    The response body must equal the key value exactly.
+    """
+    key = getattr(settings, 'INDEXNOW_KEY', '')
+    if not key:
+        return HttpResponse(status=404)
+    return HttpResponse(key, content_type="text/plain")

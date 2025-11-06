@@ -13,6 +13,15 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 from pathlib import Path
 import os
 
+# Load environment variables from a .env file in the project root (if present)
+try:
+    from dotenv import load_dotenv  # type: ignore
+    # Load .env from the project root
+    load_dotenv(Path(__file__).resolve().parent.parent / '.env')
+except Exception:
+    # If python-dotenv isn't installed, settings will fall back to OS env only
+    pass
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -31,9 +40,14 @@ SECRET_KEY = os.getenv(
 DEBUG = os.getenv('DJANGO_DEBUG', 'true').lower() in ('1', 'true', 'yes')
 
 # Comma-separated hostnames, e.g. "yourapp.onrender.com,www.powernestconsulting.com"
-_allowed = os.getenv('DJANGO_ALLOWED_HOSTS', '')
-ALLOWED_HOSTS = [h.strip() for h in _allowed.split(',')
-                 if h.strip()] if not DEBUG else []
+_allowed = os.getenv('DJANGO_ALLOWED_HOSTS', '').strip()
+if _allowed:
+    ALLOWED_HOSTS = [h.strip() for h in _allowed.split(',') if h.strip()]
+elif DEBUG:
+    # Helpful defaults for development (supports quick tunnels)
+    ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.trycloudflare.com']
+else:
+    ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -74,6 +88,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                # Expose SEO verification tokens to templates
+                'config.context_processors.seo_settings',
             ],
         },
     },
@@ -131,12 +147,21 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Django 4.2+/5.x recommended STORAGES config for WhiteNoise
-STORAGES = {
-    'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
-    },
-}
+# Django 4.2+/5.x STORAGES config
+# Use manifest storage only in production; simpler storage in development
+if not DEBUG:
+    STORAGES = {
+        'staticfiles': {
+            # WhiteNoise compressed storage (no manifest to avoid 3rd-party sourcemap issues)
+            'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+        },
+    }
+else:
+    STORAGES = {
+        'staticfiles': {
+            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+        },
+    }
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
@@ -144,9 +169,17 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Email configuration
-# Use environment variables for real SMTP; fallback to console backend for dev
-EMAIL_BACKEND = os.getenv(
-    'EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+# Defaults target Gmail SMTP; override via env as needed. If no creds are set,
+# keep console backend in development to avoid delivery attempts.
+_email_backend_env = os.getenv('EMAIL_BACKEND', '').strip()
+if _email_backend_env:
+    EMAIL_BACKEND = _email_backend_env
+else:
+    # Use console by default unless both host user and password are provided
+    if os.getenv('EMAIL_HOST_USER') and os.getenv('EMAIL_HOST_PASSWORD'):
+        EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    else:
+        EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
@@ -158,10 +191,18 @@ EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.getenv(
     'DEFAULT_FROM_EMAIL', EMAIL_HOST_USER or 'no-reply@powernest.local')
 
+# Contact form recipient(s); comma-separated list supported
+_contact_to = os.getenv('CONTACT_EMAIL_TO', 'troybenty@gmail.com')
+CONTACT_EMAIL_TO = [addr.strip()
+                    for addr in _contact_to.split(',') if addr.strip()]
+
 # CSRF trusted origins for admin/forms behind HTTPS (set env in production)
-_csrf = os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '')
+_csrf = os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').strip()
 if _csrf:
     CSRF_TRUSTED_ORIGINS = [o.strip() for o in _csrf.split(',') if o.strip()]
+elif DEBUG:
+    # Allow quick tunnels by default in development
+    CSRF_TRUSTED_ORIGINS = ['https://*.trycloudflare.com']
 
 # Ensure a valid CA bundle is available for TLS/SSL on macOS and other setups
 try:
@@ -173,3 +214,39 @@ try:
 except Exception:
     # If certifi isn't available, system defaults will be used
     pass
+
+# WhiteNoise manifest strict mode: allow override via env to tolerate missing sourcemaps
+# Useful on hosts where third-party assets reference non-existent .map files
+WHITENOISE_MANIFEST_STRICT = os.getenv(
+    'WHITENOISE_MANIFEST_STRICT', 'true').lower() in ('1', 'true', 'yes')
+
+# Set cache max-age for static files. Since we are not using manifest storage in
+# production (due to third-party sourcemap refs), use a conservative default.
+# You can raise this (e.g., to 86400) once assets are stable or if you switch
+# back to a manifest storage with hashed filenames.
+if DEBUG:
+    WHITENOISE_MAX_AGE = int(os.getenv('WHITENOISE_MAX_AGE', '0'))
+else:
+    WHITENOISE_MAX_AGE = int(os.getenv('WHITENOISE_MAX_AGE', '3600'))
+
+# Ensure Django knows HTTPS is handled by the upstream proxy (e.g., Railway)
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Secure cookies in production
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+
+# --- SEO verification tokens (optional) ---
+# Set via environment variables. When set, corresponding <meta> tags will be rendered in base.html
+GSC_VERIFICATION = os.getenv('GSC_VERIFICATION', '')
+BING_VERIFICATION = os.getenv('BING_VERIFICATION', '')
+INDEXNOW_KEY = os.getenv('INDEXNOW_KEY', '')
+
+# Enable HSTS for extra security in production (Railway serves HTTPS)
+if not DEBUG:
+    SECURE_HSTS_SECONDS = int(
+        os.getenv('SECURE_HSTS_SECONDS', '31536000'))  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = os.getenv(
+        'SECURE_HSTS_INCLUDE_SUBDOMAINS', 'true').lower() in ('1', 'true', 'yes')
+    SECURE_HSTS_PRELOAD = os.getenv(
+        'SECURE_HSTS_PRELOAD', 'false').lower() in ('1', 'true', 'yes')

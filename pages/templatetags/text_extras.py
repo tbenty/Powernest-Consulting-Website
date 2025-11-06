@@ -63,3 +63,6 @@ def smart_title(value):
     prefix = value[:len(value) - len(value.lstrip())]
     suffix = value[len(value.rstrip()):]
     return f"{prefix}{rebuilt}{suffix}"
+
+
+# Note: webp_path filter removed as part of reverting image optimization
