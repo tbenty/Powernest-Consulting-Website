@@ -164,31 +164,55 @@ def contact(request):
             to_list = getattr(settings, 'CONTACT_EMAIL_TO', ['troybenty@gmail.com'])
             logging.info(f"Contact form: name={name}, email={email}, backend={backend}, from={from_email}, to={to_list}")
 
-            try:
-                msg = EmailMessage(
-                    subject=subject,
-                    body=body,
-                    from_email=from_email,
-                    to=to_list,
-                    reply_to=[email],
-                )
-                sent_count = msg.send(fail_silently=False)
-                logging.info(f"Email sent successfully: sent_count={sent_count}, to={to_list}")
-            except BadHeaderError:
-                logging.error("BadHeaderError in contact form")
-                messages.error(
-                    request, 'Invalid header found. Please try again.')
-                return render(request, 'pages/contact.html', {'form': form})
-            except Exception as e:
-                # Log full exception details in production
-                logging.exception(f"Error sending contact email: {e.__class__.__name__}: {e}")
-                if settings.DEBUG:
+            # Use Resend API if key is set (avoids SMTP port blocks on Railway)
+            resend_key = getattr(settings, 'RESEND_API_KEY', '').strip()
+            if resend_key:
+                try:
+                    import resend
+                    resend.api_key = resend_key
+                    params = {
+                        "from": from_email,
+                        "to": to_list,
+                        "subject": subject,
+                        "text": body,
+                        "reply_to": email,
+                    }
+                    response = resend.Emails.send(params)
+                    logging.info(f"Email sent via Resend: response={response}")
+                except Exception as e:
+                    logging.exception(f"Error sending via Resend: {e.__class__.__name__}: {e}")
+                    if settings.DEBUG:
+                        messages.error(request, f"Sending failed (Resend): {e.__class__.__name__}: {e}")
+                    else:
+                        messages.error(request, 'Sorry, we could not send your message right now. Please try again shortly.')
+                    return render(request, 'pages/contact.html', {'form': form})
+            else:
+                # Fallback to Django SMTP backend (original flow)
+                try:
+                    msg = EmailMessage(
+                        subject=subject,
+                        body=body,
+                        from_email=from_email,
+                        to=to_list,
+                        reply_to=[email],
+                    )
+                    sent_count = msg.send(fail_silently=False)
+                    logging.info(f"Email sent via Django SMTP: sent_count={sent_count}, to={to_list}")
+                except BadHeaderError:
+                    logging.error("BadHeaderError in contact form")
                     messages.error(
-                        request, f"Sending failed: {e.__class__.__name__}: {e}")
-                else:
-                    messages.error(
-                        request, 'Sorry, we could not send your message right now. Please try again shortly.')
-                return render(request, 'pages/contact.html', {'form': form})
+                        request, 'Invalid header found. Please try again.')
+                    return render(request, 'pages/contact.html', {'form': form})
+                except Exception as e:
+                    # Log full exception details in production
+                    logging.exception(f"Error sending contact email: {e.__class__.__name__}: {e}")
+                    if settings.DEBUG:
+                        messages.error(
+                            request, f"Sending failed: {e.__class__.__name__}: {e}")
+                    else:
+                        messages.error(
+                            request, 'Sorry, we could not send your message right now. Please try again shortly.')
+                    return render(request, 'pages/contact.html', {'form': form})
 
             messages.success(
                 request, 'Thanks! Your message has been sent. We’ll be in touch soon.')

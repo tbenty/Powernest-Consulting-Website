@@ -242,6 +242,9 @@ GSC_VERIFICATION = os.getenv('GSC_VERIFICATION', '')
 BING_VERIFICATION = os.getenv('BING_VERIFICATION', '')
 INDEXNOW_KEY = os.getenv('INDEXNOW_KEY', '')
 
+# --- Resend API for transactional email (avoids SMTP port blocks) ---
+RESEND_API_KEY = os.getenv('RESEND_API_KEY', '')
+
 # Enable HSTS for extra security in production (Railway serves HTTPS)
 if not DEBUG:
     SECURE_HSTS_SECONDS = int(
