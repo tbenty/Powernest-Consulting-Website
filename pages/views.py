@@ -151,7 +151,7 @@ def contact(request):
             email = form.cleaned_data['email']
             message = form.cleaned_data['message']
 
-            subject = f"{name} Inquired About Services from Powernest Consulting"
+            subject = f"{name} Inquired About Services from Power Nest Consulting"
             body = (
                 f"From: {name}\n"
                 f"Email: {email}\n\n"
@@ -160,9 +160,12 @@ def contact(request):
 
             # Log email attempt in production for debugging
             backend = getattr(settings, 'EMAIL_BACKEND', '<unset>')
-            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or 'no-reply@powernest.local'
-            to_list = getattr(settings, 'CONTACT_EMAIL_TO', ['troybenty@gmail.com'])
-            logging.info(f"Contact form: name={name}, email={email}, backend={backend}, from={from_email}, to={to_list}")
+            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL',
+                                 None) or 'no-reply@powernest.local'
+            to_list = getattr(settings, 'CONTACT_EMAIL_TO',
+                              ['troybenty@gmail.com'])
+            logging.info(
+                f"Contact form: name={name}, email={email}, backend={backend}, from={from_email}, to={to_list}")
 
             # Use Resend API if key is set (avoids SMTP port blocks on Railway)
             resend_key = getattr(settings, 'RESEND_API_KEY', '').strip()
@@ -180,11 +183,14 @@ def contact(request):
                     response = resend.Emails.send(params)
                     logging.info(f"Email sent via Resend: response={response}")
                 except Exception as e:
-                    logging.exception(f"Error sending via Resend: {e.__class__.__name__}: {e}")
+                    logging.exception(
+                        f"Error sending via Resend: {e.__class__.__name__}: {e}")
                     if settings.DEBUG:
-                        messages.error(request, f"Sending failed (Resend): {e.__class__.__name__}: {e}")
+                        messages.error(
+                            request, f"Sending failed (Resend): {e.__class__.__name__}: {e}")
                     else:
-                        messages.error(request, 'Sorry, we could not send your message right now. Please try again shortly.')
+                        messages.error(
+                            request, 'Sorry, we could not send your message right now. Please try again shortly.')
                     return render(request, 'pages/contact.html', {'form': form})
             else:
                 # Fallback to Django SMTP backend (original flow)
@@ -197,7 +203,8 @@ def contact(request):
                         reply_to=[email],
                     )
                     sent_count = msg.send(fail_silently=False)
-                    logging.info(f"Email sent via Django SMTP: sent_count={sent_count}, to={to_list}")
+                    logging.info(
+                        f"Email sent via Django SMTP: sent_count={sent_count}, to={to_list}")
                 except BadHeaderError:
                     logging.error("BadHeaderError in contact form")
                     messages.error(
@@ -205,7 +212,8 @@ def contact(request):
                     return render(request, 'pages/contact.html', {'form': form})
                 except Exception as e:
                     # Log full exception details in production
-                    logging.exception(f"Error sending contact email: {e.__class__.__name__}: {e}")
+                    logging.exception(
+                        f"Error sending contact email: {e.__class__.__name__}: {e}")
                     if settings.DEBUG:
                         messages.error(
                             request, f"Sending failed: {e.__class__.__name__}: {e}")
