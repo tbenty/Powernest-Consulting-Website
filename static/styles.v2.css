@@ -260,6 +260,7 @@ body.has-hero-header .nav-links a:focus-visible {
 }
 
 @media (max-width: 640px) {
+
     /* Keep both logo and wordmark visible on small screens */
     .brand-logo {
         height: 56px;
