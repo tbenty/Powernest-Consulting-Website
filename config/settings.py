@@ -95,6 +95,17 @@ TEMPLATES = [
     },
 ]
 
+# Enable template caching in production for faster rendering
+if not DEBUG:
+    TEMPLATES[0]['OPTIONS']['loaders'] = [
+        ('django.template.loaders.cached.Loader', [
+            'django.template.loaders.filesystem.Loader',
+            'django.template.loaders.app_directories.Loader',
+        ]),
+    ]
+    # Disable APP_DIRS when using custom loaders
+    TEMPLATES[0]['APP_DIRS'] = False
+
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
@@ -220,14 +231,12 @@ except Exception:
 WHITENOISE_MANIFEST_STRICT = os.getenv(
     'WHITENOISE_MANIFEST_STRICT', 'true').lower() in ('1', 'true', 'yes')
 
-# Set cache max-age for static files. Since we are not using manifest storage in
-# production (due to third-party sourcemap refs), use a conservative default.
-# You can raise this (e.g., to 86400) once assets are stable or if you switch
-# back to a manifest storage with hashed filenames.
+# Set cache max-age for static files. Use longer cache for better performance.
+# Static files include cache-busting query params (e.g., ?v=74), so safe to cache longer.
 if DEBUG:
     WHITENOISE_MAX_AGE = int(os.getenv('WHITENOISE_MAX_AGE', '0'))
 else:
-    WHITENOISE_MAX_AGE = int(os.getenv('WHITENOISE_MAX_AGE', '3600'))
+    WHITENOISE_MAX_AGE = int(os.getenv('WHITENOISE_MAX_AGE', '31536000'))  # 1 year
 
 # Ensure Django knows HTTPS is handled by the upstream proxy (e.g., Railway)
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
