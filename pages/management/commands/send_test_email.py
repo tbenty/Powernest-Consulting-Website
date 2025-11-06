@@ -7,7 +7,8 @@ class Command(BaseCommand):
     help = "Send a test email to the provided recipient and print email backend diagnostics."
 
     def add_arguments(self, parser):
-        parser.add_argument("recipient", type=str, help="Email address to send the test message to")
+        parser.add_argument("recipient", type=str,
+                            help="Email address to send the test message to")
 
     def handle(self, *args, **options):
         recipient = options["recipient"].strip()
@@ -33,14 +34,18 @@ class Command(BaseCommand):
 
         subject = "Powernest: Test email"
         body = "This is a test email from Powernest Consulting's production environment."
-        msg = EmailMessage(subject=subject, body=body, from_email=from_email, to=[recipient])
+        msg = EmailMessage(subject=subject, body=body,
+                           from_email=from_email, to=[recipient])
 
         try:
             sent = msg.send(fail_silently=False)
             if sent:
-                self.stdout.write(self.style.SUCCESS("SUCCESS: Test email queued/sent."))
+                self.stdout.write(self.style.SUCCESS(
+                    "SUCCESS: Test email queued/sent."))
             else:
-                self.stdout.write(self.style.WARNING("WARNING: send() returned 0 (not sent)."))
+                self.stdout.write(self.style.WARNING(
+                    "WARNING: send() returned 0 (not sent)."))
         except Exception as e:
-            self.stderr.write(self.style.ERROR(f"ERROR: {e.__class__.__name__}: {e}"))
+            self.stderr.write(self.style.ERROR(
+                f"ERROR: {e.__class__.__name__}: {e}"))
             raise CommandError("Failed to send test email")

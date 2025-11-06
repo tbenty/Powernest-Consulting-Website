@@ -158,36 +158,30 @@ def contact(request):
                 f"Message:\n{message}\n"
             )
 
-            # Helpful debug info in development to confirm active backend and config
-            if settings.DEBUG:
-                try:
-                    masked_user = (
-                        getattr(settings, 'EMAIL_HOST_USER', '') or '')
-                    if masked_user and len(masked_user) > 3:
-                        masked_user = masked_user[0] + \
-                            ("*" * (len(masked_user) - 3)) + masked_user[-2:]
-                except Exception:
-                    # Don't block sending if debug info fails
-                    pass
+            # Log email attempt in production for debugging
+            backend = getattr(settings, 'EMAIL_BACKEND', '<unset>')
+            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or 'no-reply@powernest.local'
+            to_list = getattr(settings, 'CONTACT_EMAIL_TO', ['troybenty@gmail.com'])
+            logging.info(f"Contact form: name={name}, email={email}, backend={backend}, from={from_email}, to={to_list}")
 
             try:
                 msg = EmailMessage(
                     subject=subject,
                     body=body,
-                    from_email=getattr(
-                        settings, 'DEFAULT_FROM_EMAIL', None) or 'no-reply@powernest.local',
-                    to=getattr(settings, 'CONTACT_EMAIL_TO',
-                               ['troybenty@gmail.com']),
+                    from_email=from_email,
+                    to=to_list,
                     reply_to=[email],
                 )
-                msg.send(fail_silently=False)
+                sent_count = msg.send(fail_silently=False)
+                logging.info(f"Email sent successfully: sent_count={sent_count}, to={to_list}")
             except BadHeaderError:
+                logging.error("BadHeaderError in contact form")
                 messages.error(
                     request, 'Invalid header found. Please try again.')
                 return render(request, 'pages/contact.html', {'form': form})
             except Exception as e:
-                # Log and show details in DEBUG to help diagnose
-                logging.exception("Error sending contact email")
+                # Log full exception details in production
+                logging.exception(f"Error sending contact email: {e.__class__.__name__}: {e}")
                 if settings.DEBUG:
                     messages.error(
                         request, f"Sending failed: {e.__class__.__name__}: {e}")
