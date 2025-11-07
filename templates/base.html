@@ -17,11 +17,9 @@
     <link rel="canonical" href="https://www.powernestconsulting.com{{ request.path }}" />
     {% endif %}
 
-    {# Favicons - multiple formats for broad browser support #}
+    {# Favicons - using actual logo instead of placeholder #}
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}">
     <link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}">
-    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
-    <link rel="alternate icon" href="{% static 'img/powernest-logo7-tight.png' %}">
     <link rel="apple-touch-icon" href="{% static 'img/powernest-logo7-tight.png' %}">
 
     {# Search engine verification (configurable via settings/env) #}
