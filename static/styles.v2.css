@@ -617,7 +617,7 @@ body.has-hero-header .hero.has-image .hero-inner {
 }
 
 .testimonial cite {
-    color: var(--muted);
+    color: var(--brand);
     font-style: normal;
 }
 
@@ -708,7 +708,7 @@ body.has-hero-header .hero.has-image .hero-inner {
 }
 
 .carousel-slide figcaption {
-    color: var(--muted);
+    color: var(--brand);
 }
 
 .signature-gold {
