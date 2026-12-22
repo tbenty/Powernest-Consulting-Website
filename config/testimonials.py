@@ -75,7 +75,7 @@ TESTIMONIALS = [
             "Dr. Enyioha is going to be with you through it all. Give her your all and she'll do the same."
         ),
         "caption": "ANTHONY, TEXAS STATE UNIVERSITY",
-        "photo": "img/Testimonials/Anthony.jpg",
+        "photo": "img/Testimonials/anthony.jpg",
         "alt": "Anthony, Texas State University",
     },
     {
@@ -88,7 +88,7 @@ TESTIMONIALS = [
             "She was just as excited and passionate about my scholarship as I was."
         ),
         "caption": "ALYSSA, LOYOLA UNIVERSITY NEW ORLEANS",
-        "photo": "img/Testimonials/Alyssa.jpg",
+        "photo": "img/Testimonials/alyssa.jpg",
         "alt": "Alyssa, Loyola University New Orleans",
     },
     {
@@ -101,7 +101,7 @@ TESTIMONIALS = [
             "She has a lot of knowledge of campuses and programs that she knows you'll thrive in!"
         ),
         "caption": "ANALYSSA, TARLETON STATE UNIVERSITY",
-        "photo": "img/Testimonials/Analyssa.jpg",
+        "photo": "img/Testimonials/analyssa.jpg",
         "alt": "Analyssa, Tarleton State University",
     },
     {
@@ -111,7 +111,7 @@ TESTIMONIALS = [
             "and will help you come up with a plan to do so."
         ),
         "caption": "SARAH, TEXAS STATE UNIVERSITY",
-        "photo": "img/Testimonials/Sarah.jpg",
+        "photo": "img/Testimonials/sarah.jpg",
         "alt": "Sarah, Texas State University",
     },
 ]
